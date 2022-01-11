@@ -2,12 +2,18 @@
 
 Name: libnotify
 Version: 0.7.9
-Release: 6%{?dist}
+Release: 8%{?dist}
 Summary: Desktop notification library
 
 License: LGPLv2+
 URL: http://www.gnome.org
 Source0: http://ftp.gnome.org/pub/GNOME/sources/libnotify/0.7/%{name}-%{version}.tar.xz
+# https://bugzilla.redhat.com/show_bug.cgi?id=1915831#
+# https://bugzilla.redhat.com/show_bug.cgi?id=1915831#
+# https://bugzilla.redhat.com/show_bug.cgi?id=1915831
+Patch10001:  libnotify-0.7.9-consistent-ids.patch
+
+Patch20001: 0001-notify-send-Give-failing-exit-code-if-showing-notifi.patch
 
 BuildRequires: docbook-xsl-ns
 BuildRequires: gdk-pixbuf2-devel
@@ -36,7 +42,7 @@ This package contains libraries and header files needed for
 development of programs using %{name}.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %meson
@@ -66,6 +72,13 @@ development of programs using %{name}.
 %doc %{_docdir}/libnotify/spec/
 
 %changelog
+* Wed Dec 22 2021 Ray Strode <rstrode@redhat.com> - 0.7.9-8
+- Make notify-send return failure when it fails
+  Resolves: #2017158
+
+* Mon Dec 13 2021 David King <amigadave@amigadave.com> - 0.7.9-7
+- Fix inconsistent IDs in specification (#1915831)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.7.9-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
