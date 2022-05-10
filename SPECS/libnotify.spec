@@ -2,14 +2,17 @@
 
 Name: libnotify
 Version: 0.7.7
-Release: 5%{?dist}
+Release: 6%{?dist}
 Summary: Desktop notification library
 
 License: LGPLv2+
 URL: http://www.gnome.org
 Source0: http://ftp.gnome.org/pub/GNOME/sources/libnotify/0.7/%{name}-%{version}.tar.xz
 
+Patch10001: 0001-notify-send-Give-failing-exit-code-if-showing-notifi.patch
+
 BuildRequires: chrpath
+BuildRequires: git
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gdk-pixbuf2-devel
 BuildRequires: gtk3-devel
@@ -31,7 +34,7 @@ This package contains libraries and header files needed for
 development of programs using %{name}.
 
 %prep
-%setup -q
+%autosetup -S git
 
 %build
 %configure
@@ -67,6 +70,10 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.a
 %{_datadir}/gir-1.0/Notify-0.7.gir
 
 %changelog
+* Mon Oct 25 2021 Ray Strode <rstrode@redhat.com> - 0.7.7-6
+- Make notify-send return failure when it fails
+  Resolves: #1834682
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.7-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
